@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing Scale -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+    <dimen name="spacing_xxl">32dp</dimen>
+
+    <!-- Screen Margins & Padding (Phone) -->
+    <dimen name="screen_margin_horizontal">20dp</dimen>
+    <dimen name="screen_margin_vertical">16dp</dimen>
+    <dimen name="card_padding_standard">16dp</dimen>
+    <dimen name="card_padding_large">24dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="radius_chip">8dp</dimen>
+    <dimen name="radius_button">12dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Elevations -->
+    <dimen name="elevation_flat">0dp</dimen>
+    <dimen name="elevation_card">2dp</dimen>
+    <dimen name="elevation_elevated_card">6dp</dimen>
+    <dimen name="elevation_modal">16dp</dimen>
+
+    <!-- Typography Text Sizes -->
+    <dimen name="text_caption">11sp</dimen>
+    <dimen name="text_label">12sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <dimen name="text_headline">24sp</dimen>
+    <dimen name="text_hero">32sp</dimen>
+
+    <!-- Responsive Layout Constraints -->
+    <dimen name="max_content_width">0dp</dimen>
+    <dimen name="auth_card_max_width">420dp</dimen>
+    <dimen name="is_tablet">0dp</dimen>
+</resources>

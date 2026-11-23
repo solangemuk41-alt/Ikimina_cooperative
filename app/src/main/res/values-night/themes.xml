@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Keep exact brand consistency in all display modes -->
+    <style name="Base.Theme.IKIMINA" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/main_dark_green</item>
+        <item name="colorPrimaryVariant">@color/secondary_dark_green</item>
+        <item name="colorSecondary">@color/primary_gold</item>
+        <item name="colorOnPrimary">@color/text_on_dark_white</item>
+        <item name="colorOnSecondary">@color/main_dark_green</item>
+        <item name="colorSurface">@color/white_surface</item>
+        <item name="colorOnSurface">@color/main_text_charcoal</item>
+        <item name="android:colorBackground">@color/main_background</item>
+        <item name="android:statusBarColor">@color/main_dark_green</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/main_background</item>
+
+        <!-- High-Contrast Input & Text Compatibility (Anti-Invisibility in Dark Mode) -->
+        <item name="android:textColor">@color/main_text_charcoal</item>
+        <item name="android:textColorPrimary">@color/main_text_charcoal</item>
+        <item name="android:textColorSecondary">@color/secondary_text_gray</item>
+        <item name="android:editTextColor">@color/main_text_charcoal</item>
+        <item name="android:textColorHint">@color/secondary_text_gray</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+</resources>

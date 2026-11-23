@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.IKIMINA.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="24dp"
+    app:cardElevation="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Red-tinted Logout Icon Circle -->
+        <FrameLayout
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_badge_rejected">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_logout"
+                tools:ignore="ContentDescription" />
+        </FrameLayout>
+
+        <!-- Dialog Title -->
+        <TextView
+            android:id="@+id/tvLogoutTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/logout_dialog_title"
+            android:textColor="@color/text_charcoal_dark"
+            android:textSize="18sp" />
+
+        <!-- Dialog Message -->
+        <TextView
+            android:id="@+id/tvLogoutMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/logout_dialog_message"
+            android:textColor="@color/text_secondary_gray"
+            android:textSize="13sp" />
+
+        <!-- Primary Confirm Logout Button (Red) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmLogout"
+            style="@style/Widget.IKIMINA.Button.Danger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/logout_confirm" />
+
+        <!-- Secondary Cancel Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelLogout"
+            style="@style/Widget.IKIMINA.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/logout_cancel" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

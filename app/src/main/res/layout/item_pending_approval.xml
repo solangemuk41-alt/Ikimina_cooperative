@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider_soft_gray"
+    app:cardBackgroundColor="@color/white_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top Row: Type, Status Badge and Reference -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/tvApprovalRef"
+                android:layout_marginEnd="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvApprovalTypeBadge"
+                    style="@style/Widget.IKIMINA.StatusBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:background="@drawable/bg_badge_pending"
+                    android:textColor="@color/status_warning"
+                    android:textSize="11sp"
+                    tools:text="LOAN REQUEST" />
+
+                <TextView
+                    android:id="@+id/tvApprovalStatusBadge"
+                    style="@style/Widget.IKIMINA.StatusBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:background="@drawable/bg_badge_pending"
+                    android:textColor="@color/status_warning"
+                    android:textSize="11sp"
+                    tools:text="PENDING" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvApprovalRef"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:textColor="@color/secondary_text_gray"
+                android:textSize="11sp"
+                tools:text="Ref: LOAN-APP-904" />
+        </RelativeLayout>
+
+        <!-- Amount and Member Name -->
+        <TextView
+            android:id="@+id/tvApprovalAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/main_dark_green"
+            android:textSize="20sp"
+            tools:text="300,000 RWF" />
+
+        <TextView
+            android:id="@+id/tvApprovalMemberName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/main_text_charcoal"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="Aimé Mugisha • MEM-2024-0192" />
+
+        <TextView
+            android:id="@+id/tvApprovalDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/secondary_text_gray"
+            android:textSize="12sp"
+            tools:text="Purpose: Small Business Expansion • 6 Months • 9% Rate" />
+
+        <TextView
+            android:id="@+id/tvApprovalSavingsNotice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/status_success"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            tools:text="Confirmed Savings: 380,000 RWF (Covers Policy)" />
+
+        <!-- Decision Info Box (Visible when Reviewed/Rejected/Approved) -->
+        <LinearLayout
+            android:id="@+id/layoutDecisionInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_badge_pending"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvDecisionStatusTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/status_error"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="❌ REJECTED" />
+
+            <TextView
+                android:id="@+id/tvDecisionComment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/main_text_charcoal"
+                android:textSize="12sp"
+                tools:text="Reason: Insufficient savings to guarantee requested loan amount." />
+
+            <TextView
+                android:id="@+id/tvDecisionDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/secondary_text_gray"
+                android:textSize="11sp"
+                tools:text="Decision Date: 10 Nov 2026, 14:32" />
+        </LinearLayout>
+
+        <!-- Action Buttons (Visible only for PENDING items) -->
+        <LinearLayout
+            android:id="@+id/layoutApprovalActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnApprove"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/btn_approve"
+                android:textColor="@color/text_on_dark_white"
+                app:backgroundTint="@color/main_dark_green"
+                app:cornerRadius="8dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReject"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/btn_reject"
+                android:textColor="@color/text_on_dark_white"
+                app:backgroundTint="@color/status_error"
+                app:cornerRadius="8dp"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

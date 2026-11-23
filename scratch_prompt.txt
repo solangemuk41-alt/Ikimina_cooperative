@@ -1,0 +1,1121 @@
+<USER_REQUEST>
+# MASTER IMPLEMENTATION PROMPT: IKIMINA COOPERATIVE
+## Complete Cooperative Management, Contribution Periods, Penalties, Loans, Withdrawals, Notifications and Profile Photos
+
+You are working on my existing project called **IKIMINA Cooperative**.
+
+I want you to inspect, improve, and implement the complete system according to the requirements in this prompt.
+
+This is not a request to create only a UI prototype. I need a functional system with a working Android application, web administration platform, PHP REST API, MySQL database, offline SQLite storage, and reliable synchronization.
+
+**IMPORTANT:** Inspect the existing project before making changes. Preserve working features. Do not delete existing functionality or replace the project with a new one unnecessarily.
+
+# PART 1: PROJECT TECHNOLOGY AND ARCHITECTURE
+
+Use the following technology stack:
+
+| Component | Technology |
+|---|---|
+| Android application | Java and XML |
+| Android development | Android Studio |
+| Minimum Android version | Android 8 / API 26 |
+| Web frontend | HTML5, CSS3, JavaScript ES6+ |
+| Web framework | Bootstrap 5 |
+| Backend | PHP REST API |
+| Database | MySQL / MariaDB |
+| Local mobile database | SQLite / Room |
+| API communication | JSON over HTTP/HTTPS |
+| Background synchronization | Android WorkManager |
+| Push notifications | Firebase Cloud Messaging |
+| Charts | Chart.js |
+| Web data tables | DataTables or equivalent |
+
+Important development restrictions:
+
+- Do not convert the Android project to Kotlin.
+- Do not replace Java/XML with Jetpack Compose.
+- Use the existing project architecture wherever possible.
+- Android must communicate with MySQL through the PHP REST API.
+- Never connect Android directly to MySQL.
+- Financial calculations and validation must be performed by the backend.
+- JavaScript must provide interactive web functionality but must not control financial authorization.
+- Provide complete revised files and their exact paths.
+
+# PART 2: SYSTEM USERS AND RESPONSIBILITIES
+
+The system must support three roles.
+
+## 2.1 Administrator
+
+The Administrator manages the complete platform.
+
+Responsibilities:
+
+- Register and manage cooperatives.
+- Create President accounts.
+- Assign Presidents to cooperatives.
+- Replace Presidents when necessary.
+- Activate, suspend, and archive cooperatives.
+- Monitor all registered cooperatives.
+- Monitor system users.
+- View authorized platform-wide reports.
+- Manage approved system-wide settings.
+- Monitor financial activities and audit logs.
+- Monitor notification activities.
+- Manage authorized financial policies.
+- Monitor security and system activity.
+
+An operational cooperative must have exactly one active assigned President.
+
+The Admin must record President assignment and replacement history. When a President is replaced, the former President must lose access to the previous cooperative unless another authorized assignment exists.
+
+## 2.2 President
+
+Each President manages only their assigned cooperative.
+
+Responsibilities:
+
+- Register Members.
+- Manage Member accounts.
+- View Member profiles and profile photos.
+- Manage contribution periods.
+- Set contribution start and end dates.
+- Open and close contribution periods.
+- Monitor contribution progress.
+- Monitor missed contributions.
+- Review and authorize late contribution requests.
+- Monitor and manage penalties.
+- Open loan application periods.
+- Review and approve or reject loan applications.
+- Monitor available cooperative lending funds.
+- Open year-end withdrawal periods.
+- Review withdrawal applications.
+- Monitor loan repayments.
+- View cooperative transactions.
+- Generate cooperative reports.
+- Receive cooperative notifications.
+
+A President must never access another cooperative's private information.
+
+## 2.3 Member
+
+Each Member belongs to one cooperative.
+
+Members must be able to:
+
+- View their dashboard.
+- View their profile and profile photograph.
+- View their cooperative information.
+- Receive notifications.
+- View contribution periods.
+- Contribute when the President opens a contribution period.
+- Purchase one or multiple shares.
+- View contribution history.
+- View missed contribution periods.
+- View penalties.
+- Request permission for late contributions.
+- Apply for loans when applications are enabled.
+- View loan eligibility and outstanding loans.
+- View repayment schedules and repayment history.
+- View year-end savings and interest information.
+- Request withdrawals during the authorized year-end withdrawal period.
+- View transactions and receipts.
+- Change their password.
+- Update their personal details and profile photo.
+
+# PART 3: PRESIDENT-CONTROLLED CONTRIBUTION PERIODS
+
+This is one of the most important financial features.
+
+**Members must not be allowed to contribute whenever they want. The President controls when Members can contribute.**
+
+Create a dedicated President page named:
+
+**Contribution Period Management**
+
+The President must be able to:
+
+1. Create a contribution period.
+2. Enter its name or description.
+3. Set the opening date and time.
+4. Set the closing date and time.
+5. Open the contribution period.
+6. Close the contribution period.
+7. View contribution progress.
+8. View Members who have contributed.
+9. View Members who have not contributed.
+10. View the number of shares collected.
+11. View the total amount collected.
+12. View missed contributions and penalties.
+13. View late contribution requests.
+
+### Contribution period statuses
+
+Use these statuses:
+
+- Scheduled.
+- Open.
+- Closed.
+- Completed.
+
+The backend must enforce the period dates and status.
+
+Rules:
+
+- Members cannot contribute before the authorized start date.
+- Members cannot contribute after the closing date and time.
+- Members cannot contribute when the President has not opened the period.
+- Members cannot make ordinary contributions when the period is closed.
+- A cooperative has its own independent contribution periods.
+- A President can manage only their assigned cooperative's contribution periods.
+- Every opening and closing operation must be recorded in the audit log.
+
+The President must be able to see the contribution period's opening and closing dates clearly.
+
+# PART 4: AUTOMATIC NOTIFICATIONS WHEN CONTRIBUTION OPENS
+
+Whenever a President successfully opens a contribution period, automatically notify all active Members of that cooperative.
+
+The President must not need to notify Members manually.
+
+### Automatic notification trigger
+
+When the backend successfully changes a contribution period's status to Open, it must generate notification records for all eligible active Members in that cooperative.
+
+Do not send opening notifications merely because:
+
+- A period was created.
+- A period was saved as Scheduled.
+- The dates were edited.
+- The period remains closed.
+
+Do not generate duplicate notifications for the same opening event.
+
+### Required notification message
+
+**Title: Contribution Period Now Open!**
+
+"Dear [Member Name],
+
+Your cooperative has opened a new contribution period: [Period Name].
+
+Start Date: [Start Date and Time]
+
+Closing Date: [End Date and Time]
+
+One Umugabane costs 10,000 RWF. You can contribute one or more shares during this period.
+
+Please open your IKIMINA Cooperative application and make your contribution before the deadline.
+
+Thank you."
+
+Use actual database information, not hardcoded dates or names.
+
+### Notification channels
+
+Implement:
+
+1. In-app notifications.
+2. Push notifications through Firebase Cloud Messaging.
+3. A full notification center in the Android application.
+4. A notification monitoring page for authorized Presidents and Administrators.
+
+When a Member is offline, the in-app notification must remain stored on the server and become available when the application synchronizes.
+
+Push notification failure must not remove an in-app notification.
+
+### Notification functionality
+
+Members must be able to:
+
+- View notifications.
+- See unread notification counts.
+- Mark notifications as read.
+- View notification history.
+- Tap a contribution-opening notification and navigate directly to the correct contribution period.
+- View the contribution deadline.
+
+Presidents must be able to monitor:
+
+- Number of Members targeted.
+- Number of notification records created.
+- Number of push messages attempted.
+- Available delivery information.
+- Failed and pending notification attempts.
+
+Do not report a push message as delivered simply because it was submitted to FCM.
+
+Use appropriate notification tables, such as:
+
+- `notifications`
+- `notification_recipients`
+- `device_tokens`
+- `notification_delivery_logs`
+
+Associate notifications with their cooperative, contribution period, and specific opening event.
+
+# PART 5: SHARE VALUE AND CONTRIBUTION CALCULATION
+
+One share, called **Umugabane**, costs:
+
+<escape>**10,000 RWF**</escape>
+
+Members must be allowed to contribute more than one share during an open contribution period.
+
+Examples:
+
+| Number of shares | Contribution amount |
+|---:|---:|
+| 1 | 10,000 RWF |
+| 2 | 20,000 RWF |
+| 3 | 30,000 RWF |
+| 4 | 40,000 RWF |
+| 5 | 50,000 RWF |
+| 10 | 100,000 RWF |
+
+Use this formula:
+
+`Total Contribution = Number of Shares × 10,000 RWF`
+
+The Member contribution page must allow:
+
+- Selecting the number of shares.
+- Viewing the total amount automatically.
+- Viewing the active contribution period.
+- Viewing the closing date and time.
+- Confirming the amount before submitting.
+
+The system must:
+
+- Require at least one share for a contribution.
+- Allow multiple shares.
+- Reject invalid quantities.
+- Prevent duplicate submissions.
+- Store the number of shares and total amount.
+- Display the correct transaction status.
+
+The share value must initially be 10,000 RWF. Any future change must follow an authorized, audited policy change. Historical transactions must retain their original share value.
+
+# PART 6: MISSED CONTRIBUTIONS AND PENALTIES
+
+A Member who fails to make the required contribution within an authorized contribution period must receive a penalty of:
+
+<escape>**1,000 RWF per missed contribution period.**</escape>
+
+When the period closes, the backend must identify Members who have not fulfilled their contribution obligation.
+
+The system must:
+
+1. Check active Members.
+2. Check contribution records for the period.
+3. Identify Members who missed the required contribution.
+4. Create one penalty record of 1,000 RWF.
+5. Associate the penalty with the Member and missed period.
+6. Notify the Member.
+7. Display the penalty in the Member dashboard.
+8. Display unpaid penalties in the President dashboard.
+
+Apply the penalty once per missed contribution period, not once per day and not once per share.
+
+Do not generate duplicate penalties when a period is processed more than once.
+
+Use the cooperative's approved required contribution obligation. Where the existing policy does not specify the minimum required number of shares for each period, make one share the initial minimum and expose this policy clearly for authorized confirmation before the period becomes active.
+
+### Late contribution request
+
+A Member who misses the contribution period must use a feature named:
+
+**Request Late Contribution**
+
+The Member must be able to:
+
+- View the missed period.
+- View the 1,000 RWF penalty.
+- Submit a request to the President.
+- Enter a short reason.
+- View the request status.
+- View the President's decision.
+
+The President must be able to:
+
+- View late contribution requests.
+- Approve or reject each request.
+- Add a reason for rejection.
+- Authorize the Member to make the late contribution.
+
+After approval, the Member can pay the outstanding contribution and penalty.
+
+Use:
+
+`Late Payment Total = (Number of Shares × 10,000 RWF) + 1,000 RWF`
+
+Example:
+
+- Shares: 2.
+- Contribution: 20,000 RWF.
+- Penalty: 1,000 RWF.
+- Total: 21,000 RWF.
+
+The system must preserve the missed-period record and penalty history.
+
+If the authorized late payment is successfully verified, update the contribution and penalty records correctly. Do not charge the same penalty twice.
+
+# PART 7: YEAR-END SAVINGS, INTEREST AND WITHDRAWALS
+
+Members must not be allowed to withdraw savings whenever they want.
+
+**Withdrawal is allowed only through the authorized year-end process.**
+
+Create a dedicated section called:
+
+**Year-End Savings and Withdrawal Management**
+
+The President must be able to:
+
+- View the cooperative financial year.
+- Close the annual contribution cycle.
+- Review Member contributions.
+- Review the number of shares.
+- Review outstanding penalties and other approved obligations.
+- View applicable interest.
+- View other approved year-end amounts.
+- Review year-end financial summaries.
+- Open the year-end withdrawal period.
+- Set the withdrawal opening and closing dates.
+- Review withdrawal requests.
+- Approve or reject withdrawal requests.
+
+Members must be able to:
+
+- View total savings contributions.
+- View total shares.
+- View applicable interest.
+- View approved year-end additions and deductions.
+- View the year-end financial summary.
+- Request a withdrawal during the open year-end withdrawal period.
+- Track the withdrawal request.
+- View payment confirmation and receipt.
+
+### Strict rules
+
+1. No ordinary savings withdrawal before the end of the financial year.
+2. No withdrawal request outside the authorized withdrawal period.
+3. The President must open the withdrawal period.
+4. The backend must calculate financial amounts.
+5. Use the approved cooperative interest calculation and distribution policy.
+6. Do not invent an interest formula.
+7. Do not automatically assume equal interest for every Member.
+8. Outstanding obligations must be handled according to approved policy.
+9. Withdrawal approval and actual payment must be separate operations.
+10. Mark a withdrawal Completed only after payment is verified.
+
+Preserve full historical records of all year-end calculations.
+
+# PART 8: LOAN APPLICATIONS AND AVAILABLE COOPERATIVE FUNDS
+
+Members must be able to request loans, but not unlimited amounts.
+
+Loan availability must depend on:
+
+- The Member's financial position.
+- The Member's savings and contribution history.
+- Existing loans.
+- Outstanding loan balances.
+- The cooperative's available lending funds.
+- Approved loan eligibility policies.
+
+The President must have a **Loan Management** section.
+
+The President should be able to enable or disable loan applications and configure their application opening and closing dates.
+
+The loan application option may also be enabled when the President opens a contribution period if that option is selected in the period settings.
+
+### Member loan application screen
+
+Display:
+
+- Total savings.
+- Total shares.
+- Eligible loan amount.
+- Existing loans.
+- Outstanding loan balance.
+- Previous repayments.
+- Loan application status.
+- Cooperative loan application status.
+- Available information about loan policy.
+
+The Member must be able to enter:
+
+- Requested amount.
+- Loan purpose.
+- Other information required by the approved cooperative policy.
+
+### Loan eligibility validation
+
+Before processing a loan application, the backend must check:
+
+1. The Member is active.
+2. The Member belongs to the cooperative.
+3. The Member meets savings-based eligibility rules.
+4. The Member's existing loan obligations.
+5. The cooperative's available lending funds.
+6. The configured loan limit.
+7. Approved repayment requirements.
+
+The requested amount must not exceed the Member's approved eligibility or available cooperative funds.
+
+Do not invent a loan multiplier, maximum loan amount, repayment duration, grace period, or collateral requirement.
+
+The President must be able to approve or reject applications with a recorded reason.
+
+Loan approval does not mean the loan has already been paid. Record actual disbursement separately. Mark a loan Active only after verified disbursement.
+
+# PART 9: PRESIDENT DASHBOARD
+
+Create a complete President dashboard for the assigned cooperative.
+
+Display summary cards for:
+
+- Total active Members.
+- Current contribution period.
+- Contribution period start and end dates.
+- Members who contributed.
+- Members who have not contributed.
+- Total shares collected.
+- Total contribution amount.
+- Total penalties.
+- Unpaid penalties.
+- Late contribution requests.
+- Pending loan applications.
+- Available lending funds.
+- Active loans.
+- Outstanding loan balances.
+- Pending withdrawals.
+- Year-end status.
+
+Create full dedicated pages for:
+
+- Contribution Period Management.
+- Contribution Progress.
+- Member Contributions.
+- Missed Contributions.
+- Penalties.
+- Late Contribution Requests.
+- Loan Management.
+- Year-End Management.
+- Withdrawal Management.
+- Notifications.
+- Reports.
+
+Use search, filters, pagination, date filters, and detailed transaction records.
+
+# PART 10: PROFILE PHOTO REGISTRATION AND MANAGEMENT
+
+Both President and Member registration forms must include a **Profile Photo** field.
+
+The uploaded image must automatically become the person's profile picture.
+
+## 10.1 President registration
+
+When Admin creates a President, provide fields for:
+
+- Full name.
+- Phone number.
+- Email address.
+- Assigned cooperative.
+- Profile photo.
+- Other required information.
+
+Admin must be able to select or capture the President's photograph before saving the account.
+
+## 10.2 Member registration
+
+When a President registers a Member, provide:
+
+- Full name.
+- Phone number.
+- Email address where available.
+- Member number.
+- Province/City.
+- District.
+- Sector.
+- Cell.
+- Village.
+- Profile photo.
+- Other required information.
+
+The Member must automatically be assigned to the authenticated President's cooperative.
+
+Do not allow a President to register Members under another cooperative by changing a submitted cooperative ID.
+
+## 10.3 Photo selection
+
+Android must provide:
+
+- Select photo from Gallery or Android Photo Picker.
+- Capture photo using the camera.
+- Preview selected photo.
+- Crop or adjust photo.
+- Replace photo.
+- Remove photo.
+
+Web registration forms must provide:
+
+- Upload photo.
+- Image preview.
+- Replace photo.
+- Remove photo.
+
+Use camera permissions only when camera capture is used.
+
+A user without a photo must receive a default avatar. The registration form must still work when a photo is not available.
+
+## 10.4 Photo validation and secure storage
+
+- Support JPEG, PNG and WebP.
+- Validate actual image content and file type on the backend.
+- Apply configurable file size limits.
+- Resize and compress large images.
+- Generate unique safe filenames.
+- Reject unsupported or invalid files.
+- Store images on secure server storage or approved object storage.
+- Store the image path or URL in the user record.
+- Do not store image binaries in the user table.
+- Do not expose private server directory paths.
+- Only authorized users may access or change images.
+
+## 10.5 Profile picture display
+
+Display the President's profile photo in:
+
+- President dashboard.
+- President profile.
+- Authorized Admin President Management pages.
+- Cooperative information where appropriate.
+
+Display the Member's photo in:
+
+- Member dashboard.
+- Member profile.
+- President's Members list.
+- Member detail page.
+- Relevant contribution records.
+- Loan application records.
+- Authorized approval and activity records.
+
+Use professional circular profile avatars. Preserve the original aspect ratio.
+
+If there is no uploaded image, display the user's initials in a default avatar.
+
+## 10.6 Profile photo updates
+
+Presidents and Members must be able to:
+
+- View their current profile photo.
+- Upload a new photo.
+- Replace the current photo.
+- Remove the photo.
+- Return to the default avatar.
+
+After an update, the new image must appear wherever that user is displayed, without creating another account.
+
+# PART 11: PROFILE, ACCOUNT AND PASSWORD MANAGEMENT
+
+All users must have a complete Profile page.
+
+Members can update permitted personal details and their own password.
+
+Presidents can update their own personal details, profile photo, and password.
+
+Administrators can update their own profile and password.
+
+Password changes must include:
+
+- Current password.
+- New password.
+- Confirm new password.
+- Password validation.
+- Show/hide password controls.
+- Server-side password verification.
+- Secure password hashing.
+- Session invalidation where appropriate.
+
+Do not store plaintext passwords or expose password hashes.
+
+All sensitive account actions must be recorded in audit logs.
+
+# PART 12: ANDROID APPLICATION NAVIGATION
+
+Use dedicated full pages. Do not replace complete pages with small popup cards.
+
+### Member navigation
+
+Main navigation:
+
+1. Home.
+2. History.
+3. Loans.
+4. Notifications.
+5. Profile.
+
+The Member Home page must display:
+
+- Profile photograph.
+- Member name.
+- Cooperative name.
+- Current contribution period and status.
+- Savings balance.
+- Number of shares.
+- Penalties.
+- Loan information.
+- Recent transactions.
+- Relevant quick actions.
+
+### President navigation
+
+Main navigation:
+
+1. Dashboard.
+2. Members.
+3. Transactions.
+4. Approvals.
+5. Profile.
+
+Additional pages:
+
+- Contribution Period Management.
+- Contribution Progress.
+- Penalty Management.
+- Late Contribution Requests.
+- Loan Portfolio.
+- Year-End Management.
+- Withdrawal Management.
+- Reports.
+- Notifications.
+- Cooperative Policies.
+
+### Admin navigation
+
+Main navigation:
+
+1. Dashboard.
+2. Cooperatives.
+3. Users.
+4. Reports.
+5. Profile.
+
+Additional pages:
+
+- President Management.
+- President Assignments.
+- Audit Logs.
+- Security.
+- Notifications.
+- System Settings.
+
+Login must identify the user's role automatically. Do not ask users to choose their role manually.
+
+# PART 13: RWANDA LOCATION CASCADING
+
+Implement a complete location selection hierarchy:
+
+Province/City → District → Sector → Cell → Village.
+
+The Province/City list must include:
+
+- Eastern Province.
+- Northern Province.
+- Southern Province.
+- Western Province.
+- City of Kigali.
+
+Use a verified authoritative Rwanda administrative-location dataset.
+
+Requirements:
+
+- All real districts.
+- All real sectors.
+- All real cells.
+- All real villages.
+- No invented sample-only locations.
+- No duplicate records.
+- Correct parent-child relationships.
+- Child dropdowns disabled until a parent is selected.
+- Reset child selections when a parent changes.
+- Search and loading states.
+- Server-side validation of the selected hierarchy.
+- Offline caching for permitted location data.
+
+Provide the source, dataset version, and record counts. If complete authoritative Cell and Village data cannot be obtained, clearly report the limitation instead of claiming that the dataset is complete.
+
+# PART 14: WEB PLATFORM JAVASCRIPT INTERACTIVITY
+
+The web administration platform must be interactive and professional.
+
+Use JavaScript ES6+, Bootstrap 5, Fetch/Axios, Chart.js, DataTables, and SweetAlert2 where appropriate.
+
+Implement:
+
+- Dynamic dashboards.
+- Interactive charts.
+- Date filters.
+- Search.
+- Sorting.
+- Pagination.
+- Dynamic forms.
+- Form validation.
+- Password strength indicators.
+- Cascading location dropdowns.
+- Photo previews.
+- Notification counters.
+- Loading indicators.
+- Error messages.
+- Confirmation messages.
+- Duplicate-submission prevention.
+- Responsive navigation.
+- Role-based page visibility.
+- API error handling.
+- Session expiry handling.
+
+All financial actions must be validated by the PHP backend. Never trust JavaScript calculations for official financial records.
+
+# PART 15: SQLITE OFFLINE SUPPORT AND SYNCHRONIZATION
+
+The Android application must use SQLite/Room for offline data storage.
+
+Use WorkManager for background synchronization.
+
+The mobile application must support:
+
+- Cached user and cooperative information.
+- Cached contribution history.
+- Cached financial summaries.
+- Cached notifications.
+- Cached location data.
+- Pending eligible operations.
+- Sync status.
+- Retry handling.
+- Conflict handling.
+
+When a Member is offline:
+
+1. Show permitted cached information.
+2. Allow preparation of supported operations.
+3. Save pending operations locally.
+4. Preserve operations after application restart.
+5. Show clearly that the operation is not confirmed.
+6. Synchronize automatically when internet returns.
+
+When synchronizing:
+
+1. Check connectivity.
+2. Validate the session.
+3. Retrieve server changes.
+4. Upload pending operations.
+5. Revalidate contribution-period dates.
+6. Revalidate Member permissions.
+7. Revalidate financial rules.
+8. Prevent duplicate records through idempotency keys.
+9. Update local records only after receiving valid server responses.
+10. Preserve failed operations for retry or review.
+
+An offline contribution must not automatically be confirmed if the contribution period has closed before the backend receives it.
+
+Never issue a confirmed receipt for an unverified financial transaction.
+
+The MySQL database remains authoritative for confirmed financial records.
+
+# PART 16: DATABASE AND FINANCIAL RECORD MANAGEMENT
+
+Inspect the existing database before changing it.
+
+Create or update the normalized database schema where necessary.
+
+Suggested tables:
+
+- `users`
+- `roles`
+- `cooperatives`
+- `president_assignments`
+- `members`
+- `contribution_periods`
+- `contributions`
+- `contribution_shares`
+- `contribution_period_members`
+- `missed_contributions`
+- `penalties`
+- `late_contribution_requests`
+- `loans`
+- `loan_applications`
+- `loan_repayments`
+- `withdrawal_periods`
+- `withdrawal_requests`
+- `year_end_financial_summaries`
+- `interest_allocations`
+- `transactions`
+- `notifications`
+- `notification_recipients`
+- `device_tokens`
+- `notification_delivery_logs`
+- `financial_policies`
+- `audit_logs`
+- `provinces`
+- `districts`
+- `sectors`
+- `cells`
+- `villages`
+
+Use foreign keys, indexes, unique constraints, and proper relationships.
+
+Use DECIMAL types for RWF amounts.
+
+All financial operations must use safe database transactions, prepared statements, authorization checks, and idempotency controls.
+
+Do not delete historical financial transactions.
+
+Do not directly change confirmed financial records without an authorized correction process and audit history.
+
+# PART 17: SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure authentication.
+- Password hashing.
+- Session and token management.
+- Role-based authorization.
+- Cooperative-level data isolation.
+- Member-level financial information isolation.
+- Input validation.
+- Prepared SQL statements.
+- Secure image uploads.
+- API rate limiting where appropriate.
+- Audit logging.
+- Secure HTTPS configuration for production.
+- Session revocation after suspension or President replacement.
+- Protection against unauthorized financial changes.
+
+The backend must verify the user, role, cooperative assignment, record ownership, and financial conditions for every important request.
+
+# PART 18: TESTING AND QUALITY ASSURANCE
+
+Do not simply generate code and claim the system works.
+
+For every implementation phase:
+
+1. Inspect.
+2. Plan.
+3. Implement.
+4. Build.
+5. Test.
+6. Review actual results.
+7. Correct errors.
+8. Test again.
+9. Document the outcome.
+
+### Contribution period testing
+
+Test that:
+
+- President can create a period.
+- President can set start and end dates.
+- President can open a period.
+- Member cannot contribute before opening.
+- Member can contribute during the valid period.
+- Member cannot contribute after closing.
+- Another cooperative cannot access the period.
+
+### Share calculation testing
+
+Test:
+
+- One share = 10,000 RWF.
+- Two shares = 20,000 RWF.
+- Three shares = 30,000 RWF.
+- Five shares = 50,000 RWF.
+- Ten shares = 100,000 RWF.
+
+### Penalty testing
+
+Test:
+
+- A missed period generates one 1,000 RWF penalty.
+- A valid contribution prevents the missed-period penalty.
+- Reprocessing a period does not create duplicates.
+- Late contribution request works.
+- President approval and rejection work.
+- Approved late contributions include the penalty.
+- Penalty payment is recorded correctly.
+
+### Notification testing
+
+Test:
+
+- President opens a period.
+- All eligible Members of the correct cooperative receive in-app notifications.
+- Push messages are attempted when FCM is configured.
+- Notification content contains the correct dates.
+- Tapping the notification opens the correct period.
+- Other cooperatives do not receive the notification.
+- Opening-event retries do not generate duplicate notifications.
+- Failed push delivery does not delete in-app notifications.
+- Unread counts are correct.
+
+### Profile photo testing
+
+Test:
+
+- Admin registers a President with a photo.
+- President registers a Member with a photo.
+- Both photos appear on the correct profiles.
+- Photos appear in authorized Member and President management pages.
+- Users can replace or remove their photos.
+- Default avatars appear when photos are absent.
+- Invalid and oversized photos are rejected.
+- Unauthorized users cannot change other users' photos.
+- Photos remain available after logout, login, and application restart.
+
+### Withdrawal testing
+
+Test:
+
+- Members cannot withdraw before year-end.
+- Members cannot withdraw when the withdrawal period is closed.
+- President can open the year-end withdrawal period.
+- Financial calculations use approved policies.
+- Approval and payment are separate.
+- Withdrawal is completed only after verified payment.
+
+### Loan testing
+
+Test:
+
+- Loan applications can be enabled and disabled.
+- Member eligibility is validated.
+- Existing loans are considered.
+- Available cooperative funds are checked.
+- President can approve or reject applications.
+- Loan becomes Active only after verified disbursement.
+
+### Offline testing
+
+Test:
+
+- Cached information remains available offline.
+- Pending actions survive an application restart.
+- Synchronization occurs when connectivity returns.
+- Duplicate financial records are prevented.
+- The backend rejects invalid expired-period submissions.
+- Confirmed MySQL records match local synchronized records.
+- Failures and conflicts are preserved for review.
+
+Also run Android builds, PHP API tests, MySQL integrity checks, security tests, and web responsiveness tests.
+
+Record real test results, including Passed, Failed, Blocked, and Not Tested. Never invent test evidence.
+
+# PART 19: IMPLEMENTATION PHASES
+
+Implement the project in the following order:
+
+1. Inspect the existing Android, PHP, web, and database projects.
+2. Document the existing functionality and identify missing features.
+3. Design and update the database schema.
+4. Implement cooperative-specific authorization.
+5. Implement President and Member registration, including profile photos.
+6. Implement secure profile photo storage and display.
+7. Implement contribution period management.
+8. Implement contribution calculations and multiple shares.
+9. Implement missed contribution detection and penalties.
+10. Implement late contribution requests and approval.
+11. Implement automatic in-app notifications and FCM push integration.
+12. Implement loan eligibility and loan application management.
+13. Implement year-end savings, interest, and withdrawal management.
+14. Implement Android interfaces.
+15. Implement web administration interfaces and JavaScript functionality.
+16. Implement SQLite offline support and WorkManager synchronization.
+17. Implement reports and audit logs.
+18. Perform full integration and security testing.
+19. Correct all failures and retest.
+20. Prepare complete documentation and final deliverables.
+
+For each phase, provide:
+
+- What was inspected.
+- What was implemented.
+- Files created or modified.
+- Database changes.
+- API endpoints changed or added.
+- Tests executed.
+- Actual test results.
+- Remaining limitations.
+
+# PART 20: IMPORTANT FINANCIAL POLICY RESTRICTIONS
+
+The system must not invent financial rules.
+
+The confirmed requirements are:
+
+| Financial rule | Value or condition |
+|---|---|
+| One Umugabane | 10,000 RWF |
+| Multiple shares | Allowed |
+| Missed contribution penalty | 1,000 RWF per missed period |
+| Contribution timing | President-controlled |
+| Late contribution | Requires President authorization |
+| Withdrawal | Only through approved year-end process |
+| Loan availability | Depends on Member eligibility and cooperative funds |
+
+The following must be explicitly configured and approved rather than guessed:
+
+- Contribution frequency and required shares per period, beyond the initial one-share minimum.
+- Financial year start and end.
+- Interest calculation method.
+- Interest distribution method.
+- Loan calculation formula.
+- Loan limits.
+- Repayment duration.
+- Loan penalties.
+- Payment fees.
+- Other financial deductions.
+
+If the existing project contains a previously approved financial policy, inspect it and preserve it. Do not silently replace it.
+
+# PART 21: FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+1. Admin can register cooperatives and assign Presidents.
+2. President can register Members.
+3. President and Member registration support profile photos.
+4. Profile photos appear correctly throughout authorized pages.
+5. President controls contribution periods.
+6. Members cannot contribute outside an open period.
+7. One share calculates to 10,000 RWF.
+8. Members can purchase multiple shares.
+9. Missed periods generate a 1,000 RWF penalty.
+10. Members can request late contribution authorization.
+11. President can approve or reject late contribution requests.
+12. Opening a contribution period automatically notifies eligible Members.
+13. Members can open the correct contribution period from a notification.
+14. Loan applications respect Member eligibility and cooperative available funds.
+15. Withdrawals are restricted to the approved year-end period.
+16. Interest and year-end calculations use approved policies.
+17. Android and web interfaces communicate correctly with the backend.
+18. SQLite offline functionality works correctly.
+19. Pending records synchronize without duplication.
+20. Cooperative data remains isolated.
+21. Financial records are secure, auditable, and consistent.
+22. Critical workflows have been tested successfully.
+
+# FINAL INSTRUCTION
+
+I want a real, functioning IKIMINA Cooperative system, not a collection of attractive but inactive screens.
+
+Focus on correct financial rules, reliable cooperative management, automated notifications, profile photographs, secure backend validation, and offline operation.
+
+Do not skip requirements. Do not leave buttons inactive. Do not use fake financial data to demonstrate success. Do not mark features complete unless they have actually been implemented and tested.
+
+Inspect the existing project, work in phases, preserve working functionality, and provide the complete revised files, database migrations, setup instructions, and actual test evidence.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-10T15:06:27+02:00.
+</ADDITIONAL_METADATA>

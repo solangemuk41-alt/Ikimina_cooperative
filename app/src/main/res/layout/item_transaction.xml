@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider_soft_gray"
+    app:cardBackgroundColor="@color/white_surface"
+    android:clickable="true"
+    android:focusable="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/ivTxnIcon"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_circle_icon_light"
+            android:padding="8dp"
+            android:src="@drawable/ic_check_green"
+            app:tint="@color/primary_green"
+            tools:ignore="ContentDescription" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@+id/llAmountStatus"
+            android:layout_toEndOf="@id/ivTxnIcon"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTxnTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/main_text_charcoal"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Monthly Savings Contribution" />
+
+            <TextView
+                android:id="@+id/tvTxnMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/secondary_text_gray"
+                android:textSize="11sp"
+                tools:text="24 Oct 2026 • Ref: TXN-2024-89104" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llAmountStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTxnAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/status_success"
+                android:textSize="13sp"
+                tools:text="+25,000 RWF" />
+
+            <TextView
+                android:id="@+id/tvTxnStatusBadge"
+                style="@style/Widget.IKIMINA.StatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:background="@drawable/bg_badge_success"
+                android:text="@string/status_receipt_ready"
+                android:textColor="@color/status_success" />
+        </LinearLayout>
+    </RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

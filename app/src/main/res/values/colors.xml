@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Section 2.1 Exact Master Application Color System -->
+    <color name="main_dark_green">#082F25</color>
+    <color name="secondary_dark_green">#0B3D30</color>
+    <color name="primary_green">#126B4F</color>
+    <color name="card_dark_emerald">#104538</color>
+    <color name="card_secondary_green">#155344</color>
+    <color name="primary_gold">#E8C44F</color>
+    <color name="light_gold">#F4D978</color>
+    <color name="main_background">#F5F7F6</color>
+    <color name="white_surface">#FFFFFF</color>
+    <color name="main_text_charcoal">#17231F</color>
+    <color name="secondary_text_gray">#65736D</color>
+    <color name="text_on_dark_white">#FFFFFF</color>
+    <color name="secondary_text_on_dark">#B8CDC4</color>
+    <color name="status_success">#1B8E55</color>
+    <color name="status_warning">#D99122</color>
+    <color name="status_error">#C83D43</color>
+    <color name="status_info">#2876B8</color>
+    <color name="divider_soft_gray">#DCE5E0</color>
+
+    <!-- Aliases for existing views and components -->
+    <color name="deep_background_green">#082F25</color>
+    <color name="primary_dark_green">#082F25</color>
+    <color name="secondary_medium_green">#0B3D30</color>
+    <color name="green_surface">#E8F5EE</color>
+    <color name="green_subtle">#DCFCE7</color>
+
+    <color name="forest_dark">#082F25</color>
+    <color name="emerald_primary">#126B4F</color>
+    <color name="gold_sand">#E8C44F</color>
+    <color name="surface_light">#F5F7F6</color>
+    <color name="charcoal_dark">#17231F</color>
+    <color name="charcoal_light">#65736D</color>
+    <color name="gray_border">#DCE5E0</color>
+    <color name="text_on_dark_primary">#FFFFFF</color>
+
+    <color name="accent_gold">#E8C44F</color>
+    <color name="accent_gold_light">#FFFBEB</color>
+    <color name="accent_gold_dark">#D99122</color>
+
+    <color name="app_background">#F5F7F6</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="card_border">#DCE5E0</color>
+    <color name="divider_line">#DCE5E0</color>
+
+    <color name="text_charcoal_dark">#17231F</color>
+    <color name="text_secondary_gray">#65736D</color>
+    <color name="text_placeholder_gray">#94A3B8</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <color name="status_success_bg">#DCFCE7</color>
+    <color name="status_pending">#D99122</color>
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_rejected">#C83D43</color>
+    <color name="status_rejected_bg">#FEE2E2</color>
+    <color name="status_processing">#2876B8</color>
+    <color name="status_processing_bg">#DBEAFE</color>
+    <color name="status_reversed">#7E22CE</color>
+    <color name="status_reversed_bg">#F3E8FF</color>
+
+    <color name="danger_red">#C83D43</color>
+    <color name="text_secondary">#65736D</color>
+    <color name="status_danger">#C83D43</color>
+
+    <!-- Utility Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="overlay_dim">#A6000000</color>
+</resources>

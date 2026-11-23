@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="0.65"
+        android:scaleY="0.65"
+        android:translateX="21.5"
+        android:translateY="21.5">
+
+        <!-- Outer Precision Ring -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.8"
+            android:pathData="M 50,50 m -45,0 a 45,45 0 1,0 90,0 a 45,45 0 1,0 -90,0" />
+
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.0"
+            android:pathData="M 50,50 m -41,0 a 41,41 0 1,0 82,0 a 41,41 0 1,0 -82,0" />
+
+        <!-- Main Shield Base -->
+        <path
+            android:fillColor="#0F4C3A"
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="2.2"
+            android:strokeLineJoin="round"
+            android:pathData="M 50,15 C 70,15 82,24 82,44 C 82,70 66,82 50,88 C 34,82 18,70 18,44 C 18,24 30,15 50,15 Z" />
+
+        <!-- Subtle Inner Shield Inset -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.0"
+            android:strokeAlpha="0.7"
+            android:pathData="M 50,19 C 67,19 78,27 78,45 C 78,67 63,78 50,83 C 37,78 22,67 22,45 C 22,27 33,19 50,19 Z" />
+
+        <!-- Rwandan Agaseke Basket Traditional Chevron Motif -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M 35,55 L 50,40 L 65,55" />
+
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M 39,63 L 50,48 L 61,63" />
+
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M 43,71 L 50,56 L 57,71" />
+
+        <!-- Vertical Solidarity Axis -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="2.2"
+            android:pathData="M 50,26 L 50,78" />
+
+        <!-- Left Golden Wheat Leaves -->
+        <path
+            android:fillColor="#D4AF37"
+            android:pathData="M 30,36 C 24,36 22,42 28,44 C 32,42 32,38 30,36 Z M 27,46 C 21,46 19,52 25,54 C 29,52 29,48 27,46 Z M 28,56 C 22,56 20,62 26,64 C 30,62 30,58 28,56 Z" />
+
+        <!-- Right Golden Wheat Leaves -->
+        <path
+            android:fillColor="#D4AF37"
+            android:pathData="M 70,36 C 76,36 78,42 72,44 C 68,42 68,38 70,36 Z M 73,46 C 79,46 81,52 75,54 C 71,52 71,48 73,46 Z M 72,56 C 78,56 80,62 74,64 C 70,62 70,58 72,56 Z" />
+
+        <!-- Top Shining Star of Prosperity -->
+        <path
+            android:fillColor="#F59E0B"
+            android:pathData="M 50,20 L 52,24 L 57,25 L 53,28 L 54,33 L 50,30 L 46,33 L 47,28 L 43,25 L 48,24 Z" />
+
+        <!-- Center Monogram Badge -->
+        <path
+            android:fillColor="#0A382C"
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.4"
+            android:pathData="M 50,50 m -7,0 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0" />
+
+        <!-- 'I' Letter Pillar -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 48.5,46 L 51.5,46 L 51.5,54 L 48.5,54 Z M 47.5,45 L 52.5,45 L 52.5,46.5 L 47.5,46.5 Z M 47.5,53.5 L 52.5,53.5 L 52.5,55 L 47.5,55 Z" />
+    </group>
+</vector>

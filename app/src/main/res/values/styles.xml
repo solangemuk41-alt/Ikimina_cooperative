@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Card Style -->
+    <style name="Widget.IKIMINA.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="strokeColor">@color/divider_soft_gray</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">@color/white_surface</item>
+    </style>
+
+    <!-- Elevated Dark Card Style (Hero Balances) -->
+    <style name="Widget.IKIMINA.Card.Hero" parent="Widget.IKIMINA.Card">
+        <item name="cardBackgroundColor">@color/main_dark_green</item>
+        <item name="cardElevation">@dimen/elevation_elevated_card</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Primary Button Style -->
+    <style name="Widget.IKIMINA.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/main_dark_green</item>
+        <item name="android:textColor">@color/text_on_dark_white</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Gold Accent Button Style -->
+    <style name="Widget.IKIMINA.Button.Accent" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/primary_gold</item>
+        <item name="android:textColor">@color/main_dark_green</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Widget.IKIMINA.Button.Gold" parent="Widget.IKIMINA.Button.Accent" />
+
+    <style name="Widget.IKIMINA.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/primary_dark_green</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Secondary Outlined Button -->
+    <style name="Widget.IKIMINA.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/main_text_charcoal</item>
+        <item name="strokeColor">@color/divider_soft_gray</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Danger/Reject Button -->
+    <style name="Widget.IKIMINA.Button.Danger" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/status_error</item>
+        <item name="android:textColor">@color/text_on_dark_white</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Outlined TextInputLayout Style -->
+    <style name="Widget.IKIMINA.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/primary_green</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxBackgroundColor">@color/white_surface</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_button</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_button</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_button</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_button</item>
+        <item name="hintTextColor">@color/secondary_text_gray</item>
+        <item name="android:textColorHint">@color/secondary_text_gray</item>
+        <item name="startIconTint">@color/primary_green</item>
+    </style>
+
+    <!-- Hero Balance Text -->
+    <style name="TextAppearance.IKIMINA.HeroAmount" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">@dimen/text_hero</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_on_dark_white</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <!-- Status Badge Base -->
+    <style name="Widget.IKIMINA.StatusBadge" parent="android:Widget.TextView">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

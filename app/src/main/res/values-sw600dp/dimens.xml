@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen Margins & Padding (Tablet 600dp+) -->
+    <dimen name="screen_margin_horizontal">40dp</dimen>
+    <dimen name="screen_margin_vertical">24dp</dimen>
+    <dimen name="card_padding_standard">24dp</dimen>
+    <dimen name="card_padding_large">32dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="radius_chip">10dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Typography Text Sizes (Tablet Scale) -->
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_label">13sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_subtitle">18sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_headline">28sp</dimen>
+    <dimen name="text_hero">38sp</dimen>
+
+    <!-- Responsive Layout Constraints -->
+    <dimen name="max_content_width">800dp</dimen>
+    <dimen name="auth_card_max_width">500dp</dimen>
+    <dimen name="tablet_sidebar_width">320dp</dimen>
+    <dimen name="is_tablet">1dp</dimen>
+</resources>

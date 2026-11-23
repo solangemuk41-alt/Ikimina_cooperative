@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet_surface"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Card Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_member_avatar"
+            app:tint="@color/primary_dark_green" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lbl_official_member_digital_pass"
+                android:textColor="@color/main_dark_green"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPassCooperative"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lbl_abadahemuka_savings_cooperative"
+                android:textColor="@color/primary_green"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.IKIMINA.StatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_success"
+            android:text="@string/lbl_verified"
+            android:textColor="@color/status_success" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@color/divider_soft_gray" />
+
+    <!-- QR Code Display Container -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.IKIMINA.Card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        app:cardBackgroundColor="@color/white"
+        app:cardElevation="4dp"
+        app:strokeColor="@color/divider_soft_gray"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:id="@+id/ivQrCode"
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:layout_margin="12dp"
+            android:contentDescription="Member Digital QR Pass"
+            android:scaleType="fitCenter" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Member Identity Info -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPassMemberName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/lbl_alice_mukamana"
+            android:textColor="@color/main_text_charcoal"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/tvPassMemberNo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/lbl_member_id_mem20240188"
+            android:textColor="@color/secondary_text_gray"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvPassCryptoBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_badge_pending"
+            android:paddingStart="8dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="3dp"
+            android:text="@string/lbl_sha256_7f8a9b2c3d4e5f60"
+            android:textColor="@color/main_dark_green"
+            android:textSize="10sp"
+            android:typeface="monospace" />
+    </LinearLayout>
+
+    <!-- Actions Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPassShare"
+            style="@style/Widget.IKIMINA.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/lbl_share_pass"
+            app:strokeColor="@color/main_dark_green"
+            android:textColor="@color/main_dark_green"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPassClose"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/main_dark_green"
+            android:text="@string/lbl_funga_close"
+            android:textColor="@color/text_on_dark_white"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_hero_card"
+    android:backgroundTint="@color/surface_white"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="@string/lbl_backend_server_configuration"
+        android:textColor="@color/primary_dark_green"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/lbl_configures_php_rest_api"
+        android:textColor="@color/text_secondary_gray"
+        android:textSize="11sp" />
+
+    <!-- Server Host IP or Domain -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilServerHost"
+        style="@style/Widget.IKIMINA.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/hint_host_ip_address_eg">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etServerHost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Server Port -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilServerPort"
+        style="@style/Widget.IKIMINA.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:hint="@string/hint_apache_port_default_80">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etServerPort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:text="80" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- API Base Path -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilServerPath"
+        style="@style/Widget.IKIMINA.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:hint="@string/hint_api_path">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etServerPath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"
+            android:text="@string/lbl_ikiminaapipublicindexphp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Auto-Detect Server Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAutoDetectServer"
+        style="@style/Widget.IKIMINA.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/lbl_autodetect_server_on_network"
+        android:textSize="12sp" />
+
+    <ProgressBar
+        android:id="@+id/pbNetworkScan"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="6dp"
+        android:indeterminate="false"
+        android:max="254"
+        android:visibility="gone" />
+
+    <!-- Preset Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPresetWiFi"
+            style="@style/Widget.IKIMINA.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/lbl_1721612203_lan"
+            android:textSize="11sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPresetEmulator"
+            style="@style/Widget.IKIMINA.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/lbl_10022_emulator"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Test Connection Result -->
+    <TextView
+        android:id="@+id/tvTestConnectionResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textColor="@color/text_secondary_gray"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestConnection"
+            style="@style/Widget.IKIMINA.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lbl_test_connection" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveServerConfig"
+            style="@style/Widget.IKIMINA.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/lbl_apply_amp_save" />
+    </LinearLayout>
+
+</LinearLayout>
