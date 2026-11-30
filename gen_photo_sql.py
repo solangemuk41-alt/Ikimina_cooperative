@@ -1,6 +1,8 @@
 import base64
 import os
 
+import utils.transport
+import utils.session
 with open('C:/xampp/htdocs/ikimina_api/public/uploads/profiles/profile_8_1794914528.jpg', 'rb') as f:
     b64_8 = 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
 
